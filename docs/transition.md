@@ -591,6 +591,55 @@ D. $i(t)=8+6e^{-t}$
 
 
 
+**`CH04-KP1-23`**: 如下图所示电路，在 $t=0$ 时刻开关 $S$ 闭合。已知电容初始电压为 $v_C(0^-)=0\,\mathrm{V}$，求电容电压 $v_C(t)$。
+
+<img src="./transition.assets/CH04-KP1-23.png" alt="CH04-KP1-23 电路图" width="541" />
+
+| 参考答案 | $v_C(t)=\dfrac{35}{3}\left(1-e^{-\frac{3}{19}\times10^6t}\right)\,\mathrm{V}$（$t\geq 0$） |
+| -------- | ------------------------------------------------------------------------------------- |
+
+解析：
+
+> 先求稳态解。列出节点 A 的 KCL 方程：
+>
+> $$
+> \dfrac{v_A(\infty)-10}{2}-\dfrac{v_A(\infty)}{6+8}=0
+> $$
+>
+> 解得 $v_A(\infty)=\dfrac{35}{3}\approx11.667\,\mathrm{V}$。
+>
+> 稳态时，电容相当于开路，因此 $v_C(\infty)=v_A(\infty)\approx11.67\,\mathrm{V}$。
+>
+> 将独立电压源置零，保留受控源。电容两端的等效电阻为：
+>
+> $$
+> R_{\mathrm{Th}}=R_2+\dfrac{1}{\dfrac{1}{R_1}-\dfrac{1}{R_3+R_4}}
+> =4+\dfrac{1}{\dfrac{1}{2}-\dfrac{1}{14}}
+> =\dfrac{19}{3}\,\Omega\approx6.333\,\Omega
+> $$
+>
+> 于是时间常数为 $\tau=R_{\mathrm{Th}}C=\dfrac{19}{3}\,\mu\mathrm{s}\approx6.333\,\mu\mathrm{s}$。
+>
+> $v_C(0^+)=v_C(0^-)=0\,\mathrm{V}$。
+>
+> 一阶电路的完全响应公式为：
+>
+> $$
+> v_C(t)=v_C(\infty)+\left[v_C(0^+)-v_C(\infty)\right]e^{-t/\tau}
+> $$
+>
+> 代入参数：
+>
+> $$
+> \begin{aligned}
+> v_C(t)&=\dfrac{35}{3}\left[1-\exp\left(-\dfrac{3}{19}\times10^6t\right)\right] \\
+> &\approx11.667\left(1-e^{-1.579\times10^5t}\right) \\
+> &\approx11.667\left(1-e^{-t/(6.333\times10^{-6})}\right),\qquad t\geq 0
+> \end{aligned}
+> $$
+
+
+
 ## 知识点2：二阶电路的响应
 
 **`CH04-KP2-01`**: 如下图所示电路，开关已长时间处于A位置，*t* = 0 时刻转向B位置。求 *t*＞0 时的  $i(t)$ 和 $v_c(t)$ 。
@@ -933,6 +982,106 @@ D. $i(t)=8+6e^{-t}$
 ><img src="./transition.assets/image-20241027201904546.png" alt="image-20241027201904546" style="zoom:50%;" />
 >
 >
+
+**`CH04-KP2-14`**: 如下图所示电路，已知 $t=0^-$ 时电感电流、电容电压均为零。求：
+
+（1）$v(0^+)$、$i_L(0^+)$。
+
+（2）$v'(0^+)$、$i_L'(0^+)$。
+
+（3）$v(t)$、$i_L(t)$。
+
+（4）电容、电感的最终储能，并判断阻尼类型。
+
+<img src="./transition.assets/CH04-KP2-14.png" alt="CH04-KP2-14 电路图" width="453" />
+
+| 参考答案 | 见解析 |
+| -------- | ------ |
+
+解析：
+
+> （1）电容电压和电感电流均连续，所以其初值为：
+>
+> $$
+> v(0^+)=0,\qquad i_L(0^+)=0
+> $$
+>
+> （2）$t>0$ 时，源电流为 2 A。对上节点列 KCL，并用电感的伏安关系：
+>
+> $$
+> \dfrac{v(t)}{2}+0.5\dfrac{\mathrm{d}v(t)}{\mathrm{d}t}+i_L(t)=2
+> $$
+>
+> $$
+> L\dfrac{\mathrm{d}i_L(t)}{\mathrm{d}t}=v(t)
+> $$
+>
+> 将两个零初值代入，分别求得两个状态变量的一阶导数初值：
+>
+> $$
+> \left.\dfrac{\mathrm{d}v}{\mathrm{d}t}\right|_{t=0^+}=4\,\mathrm{V/s},\qquad
+> \left.\dfrac{\mathrm{d}i_L}{\mathrm{d}t}\right|_{t=0^+}=0\,\mathrm{A/s}
+> $$
+>
+> （3）对 KCL 两边求导，结合电感伏安关系消去电感电流：
+>
+> $$
+> 0.5\dfrac{\mathrm{d}^2v}{\mathrm{d}t^2}+0.5\dfrac{\mathrm{d}v}{\mathrm{d}t}+v=0
+> $$
+>
+> 由特征方程求出两根，可知其为共轭复根：
+>
+> $$
+> s^2+s+2=0,\qquad s_{1,2}=-\dfrac{1}{2}\pm j\dfrac{\sqrt{7}}{2}
+> $$
+>
+> 因此电容电压的通解写作：
+>
+> $$
+> v(t)=e^{-t/2}\left(A\cos\left(\dfrac{\sqrt{7}}{2}t\right)+B\sin\left(\dfrac{\sqrt{7}}{2}t\right)\right)u(t)
+> $$
+>
+> 用初始条件确定积分常数：
+>
+> $$
+> A=v(0)=0,\qquad B\dfrac{\sqrt{7}}{2}=4,\qquad B=\dfrac{8}{\sqrt{7}}
+> $$
+>
+> $$
+> v(t)=\boxed{\dfrac{8}{\sqrt{7}}e^{-t/2}\sin\left(\dfrac{\sqrt{7}t}{2}\right)u(t)}\,\mathrm{V}
+> $$
+>
+> 由节点方程得 $i_L(t)=2-\dfrac{v(t)}{2}-C\dfrac{\mathrm{d}v(t)}{\mathrm{d}t}$（$t>0$），故
+>
+> $$
+> \begin{aligned}
+> i_L(t)&=\left[2-\dfrac{2}{\sqrt{7}}e^{-t/2}\sin\left(\dfrac{\sqrt{7}}{2}t\right)\right.\\
+> &\qquad\left.-2e^{-t/2}\cos\left(\dfrac{\sqrt{7}}{2}t\right)\right]u(t)
+> \end{aligned}
+> $$
+>
+> （4）衰减系数小于无阻尼固有角频率，因此为欠阻尼过程：
+>
+> $$
+> \alpha=\dfrac{1}{2},\qquad\omega_0=\sqrt{2},\qquad\alpha<\omega_0
+> $$
+>
+> 最终直流稳态中电感相当于短路，电容相当于开路：
+>
+> $$
+> v(\infty)=0,\qquad i_L(\infty)=2\,\mathrm{A}
+> $$
+>
+> 由能量公式计算最终电感和电容储能：
+>
+> $$
+> \begin{aligned}
+> W_L(\infty)&=\dfrac{1}{2}(1)(2)^2=\boxed{2\,\mathrm{J}} \\
+> W_C(\infty)&=\dfrac{1}{2}(0.5)(0)^2=\boxed{0\,\mathrm{J}}
+> \end{aligned}
+> $$
+
+
 
 ## 知识点3：阶跃响应与冲激响应
 

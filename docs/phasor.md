@@ -849,6 +849,72 @@ D. $Z_L=|Z_{Th}|$​
 
 > <img src="./phasor.assets/image-20241027202617510.png" alt="image-20241027202617510" style="zoom:50%;" />
 
+**`CH05-KP3-19`**: 如下图所示电路，已知 $v_1(t)=8\cos(2t)\,\mathrm{V}$。利用叠加定理求稳态时的网孔电流 $i_1(t)$、$i_2(t)$。
+
+<img src="./phasor.assets/CH05-KP3-19.png" alt="CH05-KP3-19 电路图" width="471" />
+
+| 参考答案 | $i_1(t)=\left[-5+2.263\cos(2t-45^\circ)\right]\,\mathrm{A}$<br />$i_2(t)=\left[-5+1.6\cos(2t-90^\circ)\right]\,\mathrm{A}$ |
+| -------- | --------------------------------------------------------------------------------------------------------------------- |
+
+解析：
+
+> （1）仅保留右侧 10 V 直流源。令左侧交流源短路，电感短路，电容开路，两只 1 Ω 电阻串联。按图示顺时针参考方向：
+>
+> $$
+> i_1^{(\mathrm{DC})}=i_2^{(\mathrm{DC})}=-\dfrac{10}{1+1}=-5\,\mathrm{A}
+> $$
+>
+> （2）仅保留左侧交流源，把右侧直流电压源短路。$\omega=2\,\mathrm{rad/s}$ 时，电感、电容的阻抗为：
+>
+> $$
+> \begin{aligned}
+> Z_L&=j\omega L=j2\,\Omega \\
+> Z_C&=\dfrac{1}{j\omega C}=-j\,\Omega
+> \end{aligned}
+> $$
+>
+> 故两侧上支路阻抗相同，中间公共支路的阻抗为：
+>
+> $$
+> Z_s=(1+j2)\,\Omega,\qquad Z_m=(2-j)\,\Omega
+> $$
+>
+> （3）以余弦峰值相量表示交流电压和网孔电流，列两个网孔 KVL 方程：
+>
+> $$
+> \begin{cases}
+> (Z_s+Z_m)\tilde{I}_1-Z_m\tilde{I}_2=8 \\
+> -Z_m\tilde{I}_1+(Z_s+Z_m)\tilde{I}_2=0
+> \end{cases}
+> $$
+>
+> 代入阻抗并整理为：
+>
+> $$
+> \begin{cases}
+> (3+j)\tilde{I}_1-(2-j)\tilde{I}_2=8 \\
+> -(2-j)\tilde{I}_1+(3+j)\tilde{I}_2=0
+> \end{cases}
+> $$
+>
+> （4）联立上述两个复数方程，得到网孔电流峰值相量：
+>
+> $$
+> \begin{aligned}
+> \tilde{I}_1&=1.6-j1.6=2.263\angle(-45^\circ)\,\mathrm{A} \\
+> \tilde{I}_2&=-j1.6=1.6\angle(-90^\circ)\,\mathrm{A}
+> \end{aligned}
+> $$
+>
+> （5）将交流相量分别变换回时域，与直流贡献叠加：
+>
+> $$
+> \begin{aligned}
+> i_1(t)&=\left[-5+2.263\cos(2t-45^\circ)\right]\,\mathrm{A} \\
+> i_2(t)&=\left[-5+1.6\cos(2t-90^\circ)\right]\,\mathrm{A}
+> \end{aligned}
+> $$
+
 ## 知识点4：其他
 
 **`CH05-KP4-01`**: 下列哪种说法不正确？
